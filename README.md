@@ -1,0 +1,46 @@
+# LUMEN: finding you from satellite beams
+
+An interactive website that explains LUMEN to a general audience: how several internet satellites in low orbit can
+locate a user from the directions of their beams, with no shared clock, and how LUMEN says how sure it is with a
+95% confidence ellipse. Visitors move the satellites and the user, change the signal strength and compare LUMEN with
+a grid search and with the classic subspace method, ESPRIT+RCG. Everything runs in the browser.
+
+**Live site:** https://lumensat.github.io
+
+## The paper
+
+J. Jalali, M. Darabi and N. Devroye, "LUMEN: Learned Uncertainty-Aware Manifold Estimation for Satellite Positioning
+in Massive MIMO Multi-LEO Networks," preprint, 2026.
+
+- PDF: https://lumensat.github.io/assets/LUMEN_paper.pdf
+- Code: https://lumensat.github.io/assets/LUMEN_code.zip (the Python library, the trained networks, the scripts
+  behind every number in the paper, and this website)
+
+```bibtex
+@misc{jalali2026lumen,
+  title  = {{LUMEN}: Learned Uncertainty-Aware Manifold Estimation for Satellite Positioning in Massive {MIMO}
+            Multi-{LEO} Networks},
+  author = {Jalali, Jalal and Darabi, Mostafa and Devroye, Natasha},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://lumensat.github.io}
+}
+```
+
+## About the site
+
+A static site with no build step:
+
+- `index.html` and `css/site.css`: the page;
+- `js/engine.js`: a JavaScript port of the paper's simulation (the receiver front end, the trained neural beamspace
+  estimator, the fusion on the Earth's surface, ESPRIT+RCG and the position error bound);
+- `js/worker.js`: runs the Monte Carlo trials in background threads; `js/app.js`: the controls, maps and charts;
+- `data/nbe.json`: the 33,945 weights of the trained network; `data/paper.json`: the curves of Fig. 2 of the paper;
+- `assets/`: the paper and the code download.
+
+The simulator starts each trial at the true signal delay; the paper's full receiver also searches for the delay,
+which costs LUMEN about 0.05 dB. The JavaScript port agrees with the paper's Python code stage by stage, and its
+Monte Carlo statistics agree with the paper's within the trial noise; the checks are in the code download, under
+`tests/web/`.
+
+To view the site locally, run `python -m http.server` in this folder and open http://localhost:8000.

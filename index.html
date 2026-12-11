@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEN satellite positioning</title>
+<meta name="claude:search" content="An explainer and live simulator for LUMEN, a research method that locates a user on Earth from the beam directions of several low-orbit satellites and gives a 95% confidence ellipse. Visitors drag satellites and the user, change the signal strength and compare LUMEN with classic methods, all computed in the browser. A clean product-style page with dark art of satellites over the Earth's horizon. Also a paper website or interactive demo.">
+<meta name="description" content="LUMEN locates a user from the beams of low-orbit satellites, with a learned confidence ellipse. Read the paper, get the code and try the simulator in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<nav class="top" aria-label="Sections">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">LUMEN</a>
+    <div class="links scroll">
+      <a href="#overview">Overview</a>
+      <a href="#how">How it works</a>
+      <a href="#simulator">Simulator</a>
+      <a href="#results">Results</a>
+      <a href="#paper">Paper</a>
+    </div>
+    <a class="pill small dl-paper" href="assets/LUMEN_paper.pdf">Download paper</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-text">
+    <p class="kicker">Satellite positioning research</p>
+    <h1>LUMEN</h1>
+    <p class="lead">Finds you from satellite beams, and tells you how sure it is.</p>
+    <p class="intro">Internet satellites in low orbit can find a phone from the directions of their beams, with no shared clock. LUMEN reads each direction with one small neural network, then combines the satellites into a position and a 95% confidence ellipse.</p>
+    <div class="cta">
+      <a class="pill" href="#simulator">Try the simulator</a>
+      <a class="more dl-paper" href="assets/LUMEN_paper.pdf">Download the paper</a>
+    </div>
+  </div>
+  <svg class="art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="art-t">
+<title id="art-t">Four satellites above the Earth's horizon send beams toward a user, whose position is marked by a small confidence ellipse</title>
+<defs>
+<radialGradient id="ge" cx="600" cy="2910" r="2600" gradientUnits="userSpaceOnUse"><stop offset=".9" stop-color="#020b1c"/><stop offset=".975" stop-color="#0a2d63"/><stop offset=".995" stop-color="#1d5fc2"/><stop offset="1" stop-color="#3f86ea"/></radialGradient>
+<radialGradient id="ga" cx="600" cy="2910" r="2690" gradientUnits="userSpaceOnUse"><stop offset="0.9625" stop-color="#7cc0ff" stop-opacity="0"/><stop offset="0.9665" stop-color="#8ecbff" stop-opacity=".7"/><stop offset="0.9732" stop-color="#3d8bff" stop-opacity=".16"/><stop offset="1" stop-color="#3d8bff" stop-opacity="0"/></radialGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#bfe0ff" stop-opacity=".10"/></linearGradient>
+<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe2ff" stop-opacity=".85"/><stop offset="1" stop-color="#bfe2ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset="1" stop-color="#9aa6b8"/></linearGradient>
+<linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5fc4"/><stop offset="1" stop-color="#0d2466"/></linearGradient>
+<radialGradient id="gu"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset=".35" stop-color="#9fd2ff" stop-opacity=".35"/><stop offset="1" stop-color="#9fd2ff" stop-opacity="0"/></radialGradient>
+<symbol id="sat" viewBox="-60 -22 120 44" overflow="visible"><rect x="-56" y="-9" width="38" height="18" rx="2" fill="url(#gp)" stroke="#86b4ff" stroke-width="1"/><path d="M-46.5 -9v18M-37 -9v18M-27.5 -9v18M-56 0h38" stroke="#86b4ff" stroke-opacity=".55" stroke-width=".8"/><rect x="18" y="-9" width="38" height="18" rx="2" fill="url(#gp)" stroke="#86b4ff" stroke-width="1"/><path d="M27.5 -9v18M37 -9v18M46.5 -9v18M18 0h38" stroke="#86b4ff" stroke-opacity=".55" stroke-width=".8"/><path d="M-18 0h-4M18 0h4" stroke="#c9d2e0" stroke-width="2"/><rect x="-13" y="-13" width="26" height="24" rx="4" fill="url(#gs)"/><rect x="-13" y="-13" width="26" height="5" rx="2.5" fill="#ffffff" opacity=".7"/><rect x="-10" y="11" width="20" height="5" rx="1.5" fill="#d9e2ef"/><path d="M-6 11v5M-2 11v5M2 11v5M6 11v5" stroke="#7d8aa0" stroke-width=".8"/></symbol>
+</defs>
+<g fill="#fff">
+<circle cx="495" cy="235" r="1.6" opacity="0.55"/>
+<circle cx="617" cy="247" r="0.7" opacity="0.77"/>
+<circle cx="547" cy="258" r="0.7" opacity="0.31"/>
+<circle cx="167" cy="38" r="1.6" opacity="0.83"/>
+<circle cx="896" cy="250" r="0.9" opacity="0.88"/>
+<circle cx="939" cy="259" r="0.7" opacity="0.66"/>
+<circle cx="1330" cy="27" r="0.6" opacity="0.37"/>
+<circle cx="32" cy="13" r="0.9" opacity="0.46"/>
+<circle cx="800" cy="82" r="0.7" opacity="0.67"/>
+<circle cx="506" cy="117" r="1.1" opacity="0.90"/>
+<circle cx="1348" cy="297" r="0.8" opacity="0.74"/>
+<circle cx="628" cy="12" r="1.1" opacity="0.75"/>
+<circle cx="1364" cy="0" r="0.7" opacity="0.85"/>
+<circle cx="-385" cy="158" r="1.3" opacity="0.51"/>
+<circle cx="-339" cy="264" r="1.6" opacity="0.69"/>
+<circle cx="241" cy="131" r="0.6" opacity="0.88"/>
+<circle cx="1168" cy="50" r="0.7" opacity="0.71"/>
+<circle cx="-476" cy="195" r="0.9" opacity="0.37"/>
+<circle cx="730" cy="188" r="0.7" opacity="0.89"/>
+<circle cx="1193" cy="176" r="0.9" opacity="0.33"/>
+<circle cx="426" cy="89" r="0.8" opacity="0.81"/>
+<circle cx="1645" cy="249" r="0.6" opacity="0.39"/>
+<circle cx="912" cy="42" r="0.7" opacity="0.39"/>
+<circle cx="68" cy="325" r="0.8" opacity="0.79"/>
+<circle cx="350" cy="31" r="0.7" opacity="0.63"/>
+<circle cx="35" cy="253" r="0.8" opacity="0.65"/>
+<circle cx="-220" cy="247" r="1.6" opacity="0.62"/>
+<circle cx="1406" cy="77" r="0.7" opacity="0.45"/>
+<circle cx="2" cy="256" r="1.3" opacity="0.37"/>
+<circle cx="1441" cy="253" r="0.9" opacity="0.28"/>
+<circle cx="-260" cy="215" r="0.8" opacity="0.40"/>
+<circle cx="1050" cy="108" r="1.6" opacity="0.84"/>
+<circle cx="580" cy="218" r="1.3" opacity="0.89"/>
+<circle cx="-222" cy="201" r="1.3" opacity="0.80"/>
+<circle cx="851" cy="118" r="0.7" opacity="0.74"/>
+<circle cx="-348" cy="173" r="0.7" opacity="0.29"/>
+<circle cx="-112" cy="155" r="1.1" opacity="0.88"/>
+<circle cx="-297" cy="58" r="0.9" opacity="0.89"/>
+<circle cx="945" cy="290" r="1.1" opacity="0.87"/>
+<circle cx="545" cy="150" r="0.8" opacity="0.88"/>
+<circle cx="-453" cy="267" r="0.9" opacity="0.29"/>
+<circle cx="184" cy="57" r="0.6" opacity="0.30"/>
+<circle cx="1480" cy="310" r="1.3" opacity="0.33"/>
+<circle cx="1619" cy="143" r="0.6" opacity="0.70"/>
+<circle cx="1482" cy="366" r="0.9" opacity="0.86"/>
+<circle cx="-433" cy="210" r="0.6" opacity="0.66"/>
+<circle cx="341" cy="245" r="1.1" opacity="0.30"/>
+<circle cx="-301" cy="49" r="0.8" opacity="0.82"/>
+<circle cx="1102" cy="163" r="1.3" opacity="0.70"/>
+<circle cx="507" cy="194" r="1.1" opacity="0.30"/>
+<circle cx="1150" cy="13" r="1.1" opacity="0.31"/>
+<circle cx="-451" cy="402" r="0.6" opacity="0.57"/>
+<circle cx="63" cy="5" r="0.8" opacity="0.34"/>
+<circle cx="846" cy="218" r="1.6" opacity="0.84"/>
+<circle cx="952" cy="186" r="0.7" opacity="0.46"/>
+<circle cx="1511" cy="370" r="0.9" opacity="0.39"/>
+<circle cx="1526" cy="88" r="0.7" opacity="0.57"/>
+<circle cx="1342" cy="356" r="1.3" opacity="0.29"/>
+<circle cx="1657" cy="345" r="0.6" opacity="0.54"/>
+<circle cx="105" cy="90" r="0.9" opacity="0.50"/>
+<circle cx="875" cy="135" r="1.6" opacity="0.27"/>
+<circle cx="1420" cy="17" r="1.3" opacity="0.43"/>
+<circle cx="279" cy="273" r="1.1" opacity="0.26"/>
+<circle cx="-201" cy="191" r="0.6" opacity="0.75"/>
+<circle cx="-246" cy="46" r="1.1" opacity="0.68"/>
+<circle cx="545" cy="75" r="0.6" opacity="0.74"/>
+<circle cx="677" cy="15" r="0.7" opacity="0.43"/>
+<circle cx="645" cy="258" r="1.6" opacity="0.35"/>
+<circle cx="1367" cy="294" r="0.7" opacity="0.31"/>
+<circle cx="1552" cy="303" r="0.7" opacity="0.54"/>
+<circle cx="-485" cy="231" r="1.3" opacity="0.82"/>
+<circle cx="-49" cy="303" r="1.6" opacity="0.77"/>
+<circle cx="1533" cy="52" r="0.7" opacity="0.83"/>
+<circle cx="1657" cy="410" r="1.1" opacity="0.88"/>
+<circle cx="1551" cy="110" r="1.3" opacity="0.81"/>
+<circle cx="267" cy="35" r="0.9" opacity="0.47"/>
+<circle cx="427" cy="116" r="0.6" opacity="0.39"/>
+<circle cx="1409" cy="180" r="0.6" opacity="0.36"/>
+<circle cx="-191" cy="62" r="1.1" opacity="0.84"/>
+<circle cx="1167" cy="185" r="1.1" opacity="0.44"/>
+<circle cx="1103" cy="268" r="1.1" opacity="0.58"/>
+<circle cx="1496" cy="108" r="1.3" opacity="0.50"/>
+<circle cx="1360" cy="378" r="0.7" opacity="0.45"/>
+<circle cx="-189" cy="229" r="0.8" opacity="0.62"/>
+<circle cx="-58" cy="225" r="1.1" opacity="0.25"/>
+<circle cx="329" cy="226" r="0.6" opacity="0.59"/>
+<circle cx="738" cy="206" r="1.3" opacity="0.36"/>
+<circle cx="1548" cy="193" r="1.6" opacity="0.85"/>
+<circle cx="92" cy="199" r="0.7" opacity="0.47"/>
+<circle cx="1482" cy="393" r="0.9" opacity="0.59"/>
+<circle cx="-261" cy="176" r="0.6" opacity="0.85"/>
+<circle cx="-215" cy="327" r="0.6" opacity="0.27"/>
+<circle cx="-158" cy="5" r="0.8" opacity="0.46"/>
+<circle cx="282" cy="260" r="0.6" opacity="0.57"/>
+<circle cx="-449" cy="266" r="1.6" opacity="0.59"/>
+<circle cx="-149" cy="86" r="1.3" opacity="0.60"/>
+<circle cx="-20" cy="91" r="1.1" opacity="0.65"/>
+<circle cx="1385" cy="98" r="1.3" opacity="0.66"/>
+<circle cx="265" cy="76" r="1.1" opacity="0.45"/>
+<circle cx="1530" cy="92" r="0.7" opacity="0.83"/>
+<circle cx="-205" cy="101" r="1.3" opacity="0.31"/>
+<circle cx="353" cy="183" r="0.9" opacity="0.60"/>
+<circle cx="-289" cy="239" r="0.8" opacity="0.84"/>
+<circle cx="1630" cy="48" r="1.1" opacity="0.66"/>
+<circle cx="1332" cy="337" r="0.9" opacity="0.32"/>
+<circle cx="-418" cy="232" r="1.1" opacity="0.84"/>
+<circle cx="559" cy="80" r="0.6" opacity="0.38"/>
+<circle cx="1539" cy="40" r="0.6" opacity="0.34"/>
+<circle cx="998" cy="33" r="0.6" opacity="0.46"/>
+<circle cx="527" cy="216" r="0.9" opacity="0.39"/>
+<circle cx="321" cy="266" r="0.6" opacity="0.80"/>
+<circle cx="-101" cy="191" r="1.3" opacity="0.49"/>
+<circle cx="1528" cy="254" r="0.6" opacity="0.58"/>
+<circle cx="-466" cy="375" r="1.6" opacity="0.80"/>
+<circle cx="1426" cy="382" r="0.9" opacity="0.62"/>
+<circle cx="-80" cy="246" r="0.8" opacity="0.77"/>
+<circle cx="1292" cy="170" r="0.8" opacity="0.82"/>
+<circle cx="1184" cy="170" r="1.3" opacity="0.37"/>
+<circle cx="1254" cy="127" r="0.6" opacity="0.26"/>
+<circle cx="282" cy="268" r="1.1" opacity="0.28"/>
+<circle cx="158" cy="91" r="0.9" opacity="0.62"/>
+<circle cx="673" cy="164" r="0.9" opacity="0.67"/>
+<circle cx="1656" cy="10" r="1.1" opacity="0.32"/>
+<circle cx="21" cy="186" r="1.1" opacity="0.28"/>
+<circle cx="-70" cy="158" r="0.6" opacity="0.42"/>
+<circle cx="107" cy="143" r="1.1" opacity="0.58"/>
+<circle cx="1628" cy="239" r="0.6" opacity="0.66"/>
+<circle cx="1281" cy="32" r="1.1" opacity="0.68"/>
+<circle cx="1602" cy="162" r="0.7" opacity="0.50"/>
+<circle cx="1634" cy="359" r="1.1" opacity="0.65"/>
+<circle cx="-371" cy="397" r="0.9" opacity="0.43"/>
+<circle cx="377" cy="131" r="1.1" opacity="0.44"/>
+<circle cx="941" cy="235" r="0.8" opacity="0.68"/>
+<circle cx="1145" cy="11" r="1.6" opacity="0.41"/>
+<circle cx="-406" cy="66" r="1.6" opacity="0.69"/>
+<circle cx="-384" cy="132" r="0.9" opacity="0.28"/>
+<circle cx="1675" cy="397" r="0.6" opacity="0.77"/>
+<circle cx="-8" cy="302" r="0.8" opacity="0.88"/>
+<circle cx="36" cy="220" r="1.6" opacity="0.72"/>
+<circle cx="1297" cy="254" r="0.6" opacity="0.28"/>
+<circle cx="418" cy="50" r="1.6" opacity="0.28"/>
+<circle cx="662" cy="52" r="0.9" opacity="0.34"/>
+<circle cx="417" cy="252" r="1.3" opacity="0.63"/>
+<circle cx="1596" cy="308" r="0.7" opacity="0.56"/>
+<circle cx="606" cy="130" r="1.1" opacity="0.66"/>
+<circle cx="290" cy="114" r="1.3" opacity="0.72"/>
+<circle cx="113" cy="101" r="0.7" opacity="0.58"/>
+<circle cx="1003" cy="264" r="0.6" opacity="0.43"/>
+<circle cx="435" cy="262" r="0.6" opacity="0.39"/>
+<circle cx="1508" cy="68" r="0.7" opacity="0.66"/>
+</g>
+<path d="M-40 258 C 290 30, 910 30, 1240 258" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="1.2" stroke-dasharray="2 7"/>
+<circle cx="600" cy="2910" r="2690" fill="url(#ga)"/>
+<circle cx="600" cy="2910" r="2600" fill="url(#ge)"/>
+<circle cx="600" cy="2910" r="2600" fill="url(#gl)"/>
+<g class="beams">
+<path d="M200.0 190.0 L399.4 317.8 L437.4 315.1 Z" fill="url(#gb)" opacity="0.04"/>
+<path d="M200.0 190.0 L456.3 314.0 L491.3 312.3 Z" fill="url(#gb)" opacity="0.06"/>
+<path d="M200.0 190.0 L513.2 311.4 L545.2 310.6 Z" fill="url(#gb)" opacity="0.09"/>
+<path d="M200.0 190.0 L570.1 310.2 L599.1 310.0 Z" fill="url(#gb)" opacity="0.16"/>
+<path class="bm" d="M200.0 190.0 L627.0 310.1 L653.0 310.5 Z" fill="url(#gb)" opacity="0.55"/>
+<path d="M200.0 190.0 L680.9 311.3 L709.9 312.3 Z" fill="url(#gb)" opacity="0.16"/>
+<path d="M200.0 190.0 L734.8 313.5 L766.8 315.4 Z" fill="url(#gb)" opacity="0.09"/>
+<path d="M200.0 190.0 L788.7 316.9 L823.7 319.6 Z" fill="url(#gb)" opacity="0.06"/>
+<path d="M200.0 190.0 L842.6 321.3 L880.6 325.2 Z" fill="url(#gb)" opacity="0.04"/>
+<path d="M432.0 98.0 L385.5 318.9 L423.5 316.0 Z" fill="url(#gb)" opacity="0.04"/>
+<path d="M432.0 98.0 L445.9 314.6 L480.9 312.7 Z" fill="url(#gb)" opacity="0.06"/>
+<path d="M432.0 98.0 L506.2 311.7 L538.2 310.7 Z" fill="url(#gb)" opacity="0.09"/>
+<path d="M432.0 98.0 L566.6 310.2 L595.6 310.0 Z" fill="url(#gb)" opacity="0.16"/>
+<path class="bm" d="M432.0 98.0 L627.0 310.1 L653.0 310.5 Z" fill="url(#gb)" opacity="0.55"/>
+<path d="M432.0 98.0 L684.4 311.4 L713.4 312.5 Z" fill="url(#gb)" opacity="0.16"/>
+<path d="M432.0 98.0 L741.8 313.9 L773.8 315.8 Z" fill="url(#gb)" opacity="0.09"/>
+<path d="M432.0 98.0 L799.1 317.6 L834.1 320.6 Z" fill="url(#gb)" opacity="0.06"/>
+<path d="M432.0 98.0 L856.5 322.7 L894.5 326.7 Z" fill="url(#gb)" opacity="0.04"/>
+<path d="M800.0 110.0 L363.4 320.8 L401.4 317.6 Z" fill="url(#gb)" opacity="0.04"/>
+<path d="M800.0 110.0 L429.3 315.6 L464.3 313.5 Z" fill="url(#gb)" opacity="0.06"/>
+<path d="M800.0 110.0 L495.2 312.1 L527.2 311.0 Z" fill="url(#gb)" opacity="0.09"/>
+<path d="M800.0 110.0 L561.1 310.3 L590.1 310.0 Z" fill="url(#gb)" opacity="0.16"/>
+<path class="bm" d="M800.0 110.0 L627.0 310.1 L653.0 310.5 Z" fill="url(#gb)" opacity="0.55"/>
+<path d="M800.0 110.0 L689.9 311.6 L718.9 312.7 Z" fill="url(#gb)" opacity="0.16"/>
+<path d="M800.0 110.0 L752.8 314.5 L784.8 316.6 Z" fill="url(#gb)" opacity="0.09"/>
+<path d="M800.0 110.0 L815.7 319.0 L850.7 322.1 Z" fill="url(#gb)" opacity="0.06"/>
+<path d="M800.0 110.0 L878.6 325.0 L916.6 329.3 Z" fill="url(#gb)" opacity="0.04"/>
+<path d="M1016.0 184.0 L350.4 322.0 L388.4 318.6 Z" fill="url(#gb)" opacity="0.04"/>
+<path d="M1016.0 184.0 L419.6 316.3 L454.6 314.1 Z" fill="url(#gb)" opacity="0.06"/>
+<path d="M1016.0 184.0 L488.7 312.4 L520.7 311.2 Z" fill="url(#gb)" opacity="0.09"/>
+<path d="M1016.0 184.0 L557.9 310.3 L586.9 310.0 Z" fill="url(#gb)" opacity="0.16"/>
+<path class="bm" d="M1016.0 184.0 L627.0 310.1 L653.0 310.5 Z" fill="url(#gb)" opacity="0.55"/>
+<path d="M1016.0 184.0 L693.1 311.7 L722.1 312.9 Z" fill="url(#gb)" opacity="0.16"/>
+<path d="M1016.0 184.0 L759.3 314.9 L791.3 317.0 Z" fill="url(#gb)" opacity="0.09"/>
+<path d="M1016.0 184.0 L825.4 319.8 L860.4 323.1 Z" fill="url(#gb)" opacity="0.06"/>
+<path d="M1016.0 184.0 L891.6 326.4 L929.6 331.0 Z" fill="url(#gb)" opacity="0.04"/>
+</g>
+<path d="M200 190 L640 310.3" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 5"/>
+<path d="M432 98 L640 310.3" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 5"/>
+<path d="M800 110 L640 310.3" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 5"/>
+<path d="M1016 184 L640 310.3" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 5"/>
+<use href="#sat" x="140" y="154" width="120" height="44" transform="rotate(-8 200 176)"/>
+<use href="#sat" x="372" y="62" width="120" height="44" transform="rotate(-3 432 84)"/>
+<use href="#sat" x="740" y="74" width="120" height="44" transform="rotate(4 800 96)"/>
+<use href="#sat" x="956" y="148" width="120" height="44" transform="rotate(9 1016 170)"/>
+<circle cx="640" cy="310.3" r="34" fill="url(#gu)"/>
+<ellipse cx="643" cy="310.8" rx="30" ry="6" fill="#8fc6ff" fill-opacity=".18" stroke="#b8dcff" stroke-width="1.4"/>
+<circle cx="640" cy="310.3" r="4" fill="#fff"/>
+<text x="684" y="296" class="al wide">You, inside the 95% ellipse</text>
+<text x="680" y="296" class="al narrow">You</text>
+<text x="870" y="90" class="al wide">Each satellite measures a direction</text>
+</svg>
+</header>
+
+<section class="band" id="overview">
+  <div class="wrap">
+    <h2>LUMEN works with far weaker signals than the classic method, and knows when it is unsure.</h2>
+    <p class="sub">Results of the paper for four satellites, simulated with the full receiver, 1,000 trials per signal level. A method handles a signal level while its error stays within twice the best possible.</p>
+    <div class="figs">
+      <div class="fig"><strong>14 dB</strong><span>weaker signals than the classic subspace method, ESPRIT+RCG, can handle: down to −40.2 dB instead of −25.7 dB, which is 25 times less power.</span></div>
+      <div class="fig"><strong>4%</strong><span>at most above the best possible accuracy, the position error bound, from 20 dB down to −30 dB.</span></div>
+      <div class="fig"><strong>94–98%</strong><span>of LUMEN's 95% ellipses contain the user, down to −42.5 dB. Ellipses taken from the curvature of the likelihood alone: about two thirds.</span></div>
+      <div class="fig"><strong>20×</strong><span>fewer parameters than a black-box network (33,945 against 662,018), and no retraining for a new constellation.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="idea">
+  <div class="wrap two">
+    <h2>Your position from directions, not clocks.</h2>
+    <div class="prose">
+      <p>GPS measures how long signals travel, which needs clocks synchronized to a billionth of a second. Internet satellites in low orbit are not synchronized with your phone. They do carry large antenna arrays that send signals through a grid of narrow beams.</p>
+      <p>Which beams reach you, and how strongly, tells the direction from the satellite to you. Follow that direction down to the ground and it meets the Earth at one point. Several satellites, seen from different sides, pin that point down.</p>
+      <p>The hard part is a weak signal. The beam pattern then drowns in noise, an estimate can jump to the wrong beam, and classic methods fail without warning. LUMEN is built for that regime: it estimates every direction together with how far off it may be, and uses that to weigh the satellites and to draw an honest confidence ellipse.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>From beams to a position you can trust, in three steps.</h2>
+    <p class="sub">The pictures come from the simulator below and change with it. <span class="pick" id="pick" role="group" aria-label="Satellite shown"></span></p>
+    <div class="steps">
+      <article class="step">
+        <h3>1. Measure the beams</h3>
+        <svg id="beams" class="viz sq" role="img" aria-label="Beam map of one satellite"></svg>
+        <p>Each satellite sends pilot signals through a 16 × 16 grid of beams. Your receiver turns them into one beam map per satellite. The bright spot points at you; the ring marks the true direction.</p>
+      </article>
+      <article class="step">
+        <h3>2. Read the direction and its uncertainty</h3>
+        <svg id="profile" class="viz sq" role="img" aria-label="Beam strengths along one axis with the estimated direction and its uncertainty"></svg>
+        <p>One small neural network, shared by all satellites and trained once on single-satellite examples, finds the peak to a fraction of a beam and predicts how far off it may be (the shaded band).</p>
+      </article>
+      <article class="step">
+        <h3>3. Combine on the Earth's surface</h3>
+        <svg id="fusion" class="viz sq" role="img" aria-label="Each satellite's own ellipse on the ground and the combined 95% ellipse"></svg>
+        <p>Each satellite alone points to a long, vague ellipse (gray). LUMEN finds the point that agrees best with all of them, trusting precise satellites more, and returns a position with a 95% ellipse (blue).</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="simulator">
+  <div class="wrap">
+    <h2>Try it yourself.</h2>
+    <p class="sub">Drag the satellites and the person, change the signal strength and compare methods. Everything runs in your browser, with the same signal model, trained network and fusion as the paper.</p>
+    <div class="sim">
+      <form class="card controls" id="controls" autocomplete="off">
+        <fieldset>
+          <legend>Presets</legend>
+          <div class="chips" id="presets">
+            <button type="button" data-p="paper">Paper setup</button>
+            <button type="button" data-p="strong">Strong signal</button>
+            <button type="button" data-p="edge">Edge of the range</button>
+            <button type="button" data-p="one">One satellite</button>
+            <button type="button" data-p="side">All on one side</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Satellites</legend>
+          <div class="seg" id="m-seg" role="radiogroup" aria-label="Number of satellites"></div>
+        </fieldset>
+        <fieldset>
+          <legend><label for="snr">Signal strength</label> <output id="snr-out" for="snr"></output></legend>
+          <input type="range" id="snr" min="-50" max="20" step="2.5" value="-35">
+          <div class="scale"><span>Very weak</span><span>Strong</span></div>
+          <p class="hint">Signal-to-noise ratio of each beam measurement for a satellite straight overhead.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Compare with</legend>
+          <label class="sw"><input type="checkbox" id="m-grid"><span>Grid search of the same likelihood</span></label>
+          <label class="sw"><input type="checkbox" id="m-base"><span>ESPRIT+RCG, the classic subspace method</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Statistics over</legend>
+          <label class="sw"><input type="radio" name="where" id="w-rand" value="rand"><span>Random spots in the service area, as in the paper</span></label>
+          <label class="sw"><input type="radio" name="where" id="w-fix" value="fix"><span>The person's position only</span></label>
+          <div class="seg" id="t-seg" role="radiogroup" aria-label="Number of trials"></div>
+        </fieldset>
+        <div class="row">
+          <button type="button" class="pill ghost" id="again">New noise</button>
+          <button type="button" class="pill ghost" id="reset">Reset</button>
+        </div>
+      </form>
+      <div class="card view">
+        <div class="view-head"><h3>Sky view</h3><span class="muted">Drag a satellite or the person</span></div>
+        <svg id="sky" class="map" role="application" aria-label="Map of the satellites and the person. Focus a satellite or the person and use the arrow keys to move it."></svg>
+        <p class="muted small">The satellites fly 200 km up; each icon sits on the ground point right below it. Dashed lines run from there toward you.</p>
+      </div>
+      <div class="card view">
+        <div class="view-head"><h3>Close-up of one run</h3><span class="muted" id="close-scale"></span></div>
+        <svg id="close" class="map" role="img" aria-label="Close-up around the person with the estimates and their 95% ellipses"></svg>
+        <p class="small" id="close-read"></p>
+      </div>
+    </div>
+
+    <div class="card stats">
+      <div class="view-head"><h3 id="stats-title">Over many runs</h3><span class="muted" id="stats-note"></span></div>
+      <div class="bar" id="stats-bar"><i></i></div>
+      <div class="scroll"><table class="tbl" id="stats-tbl">
+        <thead><tr><th>Method</th><th>Error (RMS)</th><th>Ellipse contains the person</th><th>Ellipse size (median)</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="muted small">The ellipse size is the half-length of the long axis of the 95% ellipse. The best possible accuracy is the position error bound: no unbiased method can do better on average.</p>
+    </div>
+
+    <div class="card sweep">
+      <div class="view-head"><h3>Error and honesty across signal strengths</h3><span class="muted" id="sweep-note"></span></div>
+      <div class="bar" id="sweep-bar"><i></i></div>
+      <div class="charts">
+        <div class="chart" id="sw-err"><div class="legend"></div><div class="plot"><svg></svg><div class="tip" hidden></div></div></div>
+        <div class="chart" id="sw-cov"><div class="legend"></div><div class="plot"><svg></svg><div class="tip" hidden></div></div></div>
+      </div>
+      <details class="tv" id="sw-table"><summary>Show the numbers</summary><div class="scroll"></div></details>
+      <p class="muted small">The simulator starts from the signal at the correct delay, like the dotted curve in the paper. The paper's full receiver also searches for the delay, which costs LUMEN about 0.05 dB.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="results">
+  <div class="wrap">
+    <h2>In the full receiver, LUMEN tracks the bound to −30 dB and keeps working to −40 dB.</h2>
+    <p class="sub">Figure 2 of the paper: four satellites, 1,000 trials per point, with the delay search and every failure it causes.</p>
+    <div class="charts">
+      <div class="chart" id="pp-err"><div class="legend"></div><div class="plot"><svg></svg><div class="tip" hidden></div></div></div>
+      <div class="chart" id="pp-cov"><div class="legend"></div><div class="plot"><svg></svg><div class="tip" hidden></div></div></div>
+    </div>
+    <details class="tv" id="pp-table"><summary>Show the numbers</summary><div class="scroll"></div></details>
+    <div class="notes">
+      <div><h3>What learning adds</h3><p>A grid search of the same likelihood is as accurate as LUMEN's network. What the network adds is the uncertainty: with ellipses from the likelihood's curvature, as a grid search gives them, only about two thirds contain the user at −42.5 dB, while LUMEN keeps 94–98%.</p></div>
+      <div><h3>Why not a black box</h3><p>A network that maps all beams straight to a position needs 662,018 parameters, 20 times more than LUMEN, levels off at 55–64 m, and fails once the satellites move along their orbits.</p></div>
+      <div><h3>No retraining</h3><p>LUMEN's network sees one satellite at a time, so the same weights work for any number of satellites and any constellation; the fusion only needs where the satellites are.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="paper">
+  <div class="wrap">
+    <h2>Read the paper, run the code.</h2>
+    <div class="paper">
+      <article class="card pcard">
+        <p class="muted">Preprint, December 2026</p>
+        <h3 class="ptitle">LUMEN: Learned Uncertainty-Aware Manifold Estimation for Satellite Positioning in Massive MIMO Multi-LEO Networks</h3>
+        <p>Jalal Jalali, Mostafa Darabi and Natasha Devroye</p>
+        <p class="muted small">JuliaSpace LLC, Chicago, and the University of Illinois Chicago</p>
+        <div class="cta left">
+          <a class="pill dl-paper" href="assets/LUMEN_paper.pdf">Download the paper (PDF)</a>
+          <a class="more" href="https://github.com/lumensat/lumensat.github.io">View on GitHub</a>
+        </div>
+        <details class="abs"><summary>Abstract</summary>
+          <p>Massive multiple-input multiple-output (MIMO) low-Earth-orbit (LEO) satellites can locate a user from downlink angles of departure (AODs) without clock synchronization, but at low signal-to-noise ratio (SNR) the angle estimates become unreliable. In the proposed LUMEN, one small neural network, trained once on single-satellite data, estimates each AOD and its error variance. A Gauss–Newton method on the Earth's surface then fuses all AODs, weighted by these variances, into a position and a 95% confidence ellipse. In simulations of the full receive chain, including the delay search, LUMEN stays within 4% of the position error bound from 20 to −30 dB, operates at a 14 dB lower SNR than subspace estimation, and needs no retraining for new constellations. A grid search of the same likelihood is as accurate; learning adds the variance: 94–98% of the ellipses contain the user down to −42.5 dB, against 67% with curvature-based variances, and the ellipses grow for unreliable fixes.</p>
+        </details>
+      </article>
+      <article class="card pcard">
+        <h3>Get the code</h3>
+        <p>The library, the trained networks, the scripts that produce every number in the paper, and this website with its JavaScript simulator.</p>
+        <div class="cta left">
+          <a class="pill dl-code" href="assets/LUMEN_code.zip">Download the code (.zip)</a>
+        </div>
+        <div class="code-head"><span class="muted small">Reproduce the paper</span><button type="button" class="copy" data-copy="cmd">Copy</button></div>
+        <pre id="cmd"><code>pip install -r requirements.txt
+python tests/test_core.py
+bash run_v3.sh</code></pre>
+        <div class="code-head"><span class="muted small">Cite</span><button type="button" class="copy" data-copy="bib">Copy</button></div>
+        <pre id="bib"><code>@misc{jalali2026lumen,
+  title  = {{LUMEN}: Learned Uncertainty-Aware
+            Manifold Estimation for Satellite
+            Positioning in Massive {MIMO}
+            Multi-{LEO} Networks},
+  author = {Jalali, Jalal and Darabi, Mostafa
+            and Devroye, Natasha},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://lumensat.github.io}
+}</code></pre>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>LUMEN</strong> · Jalal Jalali, Mostafa Darabi and Natasha Devroye</p>
+    <p class="muted small">The simulator on this page runs entirely in your browser; nothing you do here is sent anywhere.</p>
+  </div>
+</footer>
+
+<p class="loading" id="loading" role="status">Loading the trained network…</p>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
