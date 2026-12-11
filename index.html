@@ -27,6 +27,11 @@
 </nav>
 
 <header class="hero" id="top">
+  <div class="hero-3d" aria-hidden="true">
+    <canvas></canvas>
+    <span class="tag tag-you"><span class="long">You, inside the 95% ellipse</span><span class="short">You</span></span>
+    <span class="tag tag-sat">Each satellite measures a direction</span>
+  </div>
   <div class="wrap hero-text">
     <p class="kicker">Satellite positioning research</p>
     <h1>LUMEN</h1>
@@ -456,5 +461,7 @@ bash run_v3.sh</code></pre>
 <p class="loading" id="loading" role="status">Loading the trained network…</p>
 <script src="js/engine.js"></script>
 <script src="js/app.js"></script>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/hero3d.js"></script>
 </body>
 </html>

@@ -32,6 +32,9 @@ in Massive MIMO Multi-LEO Networks," preprint, 2026.
 A static site with no build step:
 
 - `index.html` and `css/site.css`: the page;
+- `js/hero3d.js`: the moving 3D cover (a globe of land dots from Natural Earth, satellites on their orbits and the
+  beams that find the user), drawn with three.js r149 (`js/vendor/three.min.js`, MIT licence in
+  `js/vendor/three.LICENSE`); without WebGL, or with reduced motion, the page shows a still picture instead;
 - `js/engine.js`: a JavaScript port of the paper's simulation (the receiver front end, the trained neural beamspace
   estimator, the fusion on the Earth's surface, ESPRIT+RCG and the position error bound);
 - `js/worker.js`: runs the Monte Carlo trials in background threads; `js/app.js`: the controls, maps and charts;
