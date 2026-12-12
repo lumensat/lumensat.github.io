@@ -321,6 +321,13 @@ pre { background: var(--well); border-radius: 12px; padding: 14px 16px; margin: 
 .jslogo { display: inline-block; flex: none; height: 1.9em; width: calc(1.9em * 112 / 184); background: currentColor; -webkit-mask: url(../assets/juliaspace-logo.png) center / contain no-repeat; mask: url(../assets/juliaspace-logo.png) center / contain no-repeat; }
 .badge { margin: 30px 0 0; padding: 8px 18px 8px 14px; border: 1px solid rgba(255, 255, 255, 0.26); border-radius: 980px; color: #d2d2d7; }
 .badge b { color: #fff; }
+/* both lines link to juliaspace.com */
+a.pw, a.pwj, a.pw:hover, a.pwj:hover { text-decoration: none; }
+a.badge { transition: border-color 0.2s, color 0.2s, background-color 0.2s; }
+a.badge:hover { border-color: rgba(255, 255, 255, 0.55); color: #fff; background: rgba(255, 255, 255, 0.07); }
+.badge:focus-visible { border-radius: 980px; }
+a.pwj { color: inherit; transition: color 0.2s; }
+a.pwj:hover { color: var(--ink); }
 .badge .jslogo { color: #fff; }
 /* authors, at the end of the Paper section */
 .authors-h { margin: clamp(48px, 6vw, 76px) 0 0; font-size: clamp(24px, 2.8vw, 32px); line-height: 1.15; }
