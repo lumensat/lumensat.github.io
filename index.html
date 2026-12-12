@@ -10,11 +10,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <linearGradient id="lumen-ray" x1="0" y1="2" x2="0" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#64d2ff" stop-opacity="0"/><stop offset=".55" stop-color="#40a8ff" stop-opacity=".6"/><stop offset="1" stop-color="#0a84ff"/></linearGradient>
+    <linearGradient id="lumen-ring" x1="10" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient>
+  </defs>
+  <!-- the LUMEN mark: beams from several satellites meet at the user, inside the 95% confidence ellipse -->
+  <symbol id="lumen-mark" viewBox="0 0 64 64">
+    <g fill="none" stroke-linecap="round"><path d="M11 4 32 43M32 2v41M53 4 32 43" stroke="url(#lumen-ray)" stroke-width="4.5"/><ellipse cx="32" cy="44.5" rx="21.5" ry="8.5" stroke="url(#lumen-ring)" stroke-width="4.5"/></g>
+    <circle cx="32" cy="44.5" r="5.5" fill="currentColor"/>
+  </symbol>
+</svg>
 <nav class="top" aria-label="Sections">
   <div class="wrap nav-in">
-    <a class="brand" href="#top">LUMEN</a>
+    <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#lumen-mark"/></svg>LUMEN</a>
     <div class="links scroll">
       <a href="#overview" data-label="Overview">Overview</a>
       <a href="#how" data-label="How it works">How it works</a>
@@ -35,7 +49,7 @@
   </div>
   <div class="wrap hero-text">
     <p class="kicker">Satellite positioning research</p>
-    <h1>LUMEN</h1>
+    <h1><svg class="mark" aria-hidden="true"><use href="#lumen-mark"/></svg>LUMEN</h1>
     <p class="lead">Finds you from satellite beams, and tells you how sure it is.</p>
     <p class="intro">Internet satellites in low orbit can locate a receiver on the ground from the directions of their beams, with no shared clock. LUMEN reads each direction with one small neural network, then combines the satellites into a position and a 95% confidence ellipse.</p>
     <div class="cta">
@@ -566,7 +580,7 @@ bash run_all.sh</code></pre>
 
 <footer class="foot">
   <div class="wrap">
-    <p><strong>LUMEN</strong> · Jalal Jalali, Mostafa Darabi and Natasha Devroye</p>
+    <p><strong class="fbrand"><svg class="mark" aria-hidden="true"><use href="#lumen-mark"/></svg>LUMEN</strong> · Jalal Jalali, Mostafa Darabi and Natasha Devroye</p>
     <p class="muted small">The simulator on this page runs entirely in your browser; nothing you do here is sent anywhere.</p>
   </div>
 </footer>
