@@ -50,14 +50,20 @@ code { font: 13.5px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .nav-in { display: flex; align-items: center; gap: 20px; height: 52px; }
 .brand { color: #f5f5f7; }
 .brand:hover { text-decoration: none; }
-/* the LUMEN mark (sprite in index.html): a letter L, flat in the text color, chrome on the cover */
+/* the LUMEN mark (sprite in index.html): a letter L that is also the first letter of the name ("L" + "UMEN"),
+   sized to the capital height and sitting on the baseline; flat in the text color, chrome on the cover */
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.mark { display: inline-block; flex: none; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: 0.24em; margin-right: -0.24em; }
-.brand .mark { width: 22px; height: 22px; }
-.hero .hmark { display: block; width: clamp(54px, 6vw, 72px); height: clamp(54px, 6vw, 72px); margin: 0 auto 18px; --mark-fill: url(#lumen-chrome); }
-.fbrand { display: inline-flex; align-items: center; gap: 7px; vertical-align: bottom; letter-spacing: 0.18em; }
-.fbrand .mark { width: 17px; height: 17px; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lw { --ls: 0.2em; letter-spacing: var(--ls); margin-right: calc(-1 * var(--ls)); white-space: nowrap; }
+.lw .mark { display: inline-block; width: 0.6em; height: 0.71em; vertical-align: baseline; margin-right: calc(var(--ls) + 0.045em); }
+.brand { --ls: 0.24em; font-weight: 600; font-size: 15px; }
+.fbrand { --ls: 0.18em; font-weight: 600; }
+.hero h1 .mark { --mark-fill: url(#lumen-chrome); }
+/* on the cover the whole name is chrome: the letters get the same white-to-steel gradient as the L,
+   from the capital height (about 14% of the line) to the baseline (about 86%) */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero h1.lw { background: linear-gradient(180deg, #ffffff 14%, #e3e5ea 57%, #a4a9b4 86%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
 .links { display: flex; gap: 22px; flex: 1; justify-content: center; white-space: nowrap; scrollbar-width: none; }
 .links a { color: #d2d2d7; font-size: 13.5px; padding-block: 14px; }
 .links a:hover { color: #fff; text-decoration: none; }
@@ -297,6 +303,26 @@ pre { background: var(--well); border-radius: 12px; padding: 14px 16px; margin: 
 /* footer, loading */
 .foot { background: var(--alt); border-top: 1px solid var(--line); padding-block: 28px 40px; font-size: 14px; }
 .foot p { margin: 0 0 6px; }
+.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 36px; }
+/* Powered by JuliaSpace LLC: on the cover and in the footer; the logo takes the text color */
+.pw { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink2); }
+.pw b { color: var(--ink); font-weight: 600; }
+.foot .pw { margin: 0; justify-content: flex-start; }
+.pw > span { white-space: nowrap; }
+.pwj { display: inline-flex; align-items: center; gap: 8px; }
+.pwj .jslogo { color: var(--ink); }
+.jslogo { display: inline-block; flex: none; height: 1.9em; width: calc(1.9em * 112 / 184); background: currentColor; -webkit-mask: url(../assets/juliaspace-logo.png) center / contain no-repeat; mask: url(../assets/juliaspace-logo.png) center / contain no-repeat; }
+.badge { margin: 30px 0 0; padding: 8px 18px 8px 14px; border: 1px solid rgba(255, 255, 255, 0.26); border-radius: 980px; color: #d2d2d7; }
+.badge b { color: #fff; }
+.badge .jslogo { color: #fff; }
+/* authors, at the end of the Paper section */
+.authors-h { margin: clamp(48px, 6vw, 76px) 0 0; font-size: clamp(24px, 2.8vw, 32px); line-height: 1.15; }
+.authors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px; margin-top: 24px; }
+.author { background: var(--alt); border-radius: 22px; padding: 24px; }
+.author b { display: block; font-size: 21px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+.author span { display: block; color: var(--ink2); font-size: 15px; margin-top: 3px; }
+.av { display: flex; align-items: center; justify-content: center; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; margin-bottom: 16px; background: linear-gradient(135deg, #3a3a3e, #8e8e93); color: #fff; font: 600 28px var(--font); font-style: normal; letter-spacing: 0.02em; }
+.av-nd { object-position: 50% 28%; }
 .loading { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); margin: 0; background: var(--card); color: var(--ink); padding: 10px 16px; border-radius: 22px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); font-size: 14px; z-index: 30; }
 .loading[hidden] { display: none; }
 
@@ -323,6 +349,12 @@ pre { background: var(--well); border-radius: 12px; padding: 14px 16px; margin: 
   .links { display: none; }
   .nav-in { justify-content: space-between; }
   .card { padding: 18px; border-radius: 18px; }
+  .authors { gap: 12px; }
+  .author { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 16px 18px; border-radius: 18px; }
+  .author .av { grid-row: span 2; width: 64px; height: 64px; margin: 0; font-size: 21px; }
+  .author b { align-self: end; font-size: 19px; }
+  .author span { align-self: start; margin-top: 1px; }
+  .pw .sep { display: none; }
   .plot > svg { height: 260px; }
   .plot > svg.tall { height: 300px; }
   .qpanel { padding: 18px; }

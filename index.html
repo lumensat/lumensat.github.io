@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LUMEN satellite positioning</title>
 <meta name="claude:search" content="An explainer and live simulator for LUMEN, a research method that locates a user on Earth from the beam directions of several low-orbit satellites and gives a 95% confidence ellipse. Visitors drag satellites and the user, change the signal strength and compare LUMEN with classic methods, all computed in the browser. A clean product-style page with dark art of satellites over the Earth's horizon. Also a paper website or interactive demo.">
-<meta name="description" content="LUMEN locates a user from the beams of low-orbit satellites, with a learned confidence ellipse. Read the paper, get the code and try the simulator in your browser.">
+<meta name="description" content="LUMEN locates a user from the beams of low-orbit satellites, with a learned confidence ellipse. Read the paper, get the code and try the simulator in your browser. Powered by JuliaSpace LLC.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -19,14 +19,15 @@
   <defs>
     <linearGradient id="lumen-chrome" x1="0" y1="3" x2="0" y2="88" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e3e5ea"/><stop offset="1" stop-color="#a4a9b4"/></linearGradient>
   </defs>
-  <!-- the LUMEN mark: a letter L in two pieces, a stem and a blade, meeting at a mitred corner -->
-  <symbol id="lumen-mark" viewBox="15.5 1 89 89">
+  <!-- the LUMEN mark: a letter L in two pieces, a stem and a blade, meeting at a mitred corner;
+       the box is tight around the letter so it can stand in for the first letter of the name -->
+  <symbol id="lumen-mark" viewBox="24 3 72 85">
     <g style="fill: var(--mark-fill, currentColor)"><path d="M24 9 38 3V70L24 84Z"/><path d="M25 88 39 74H70Q84 74 96 69Q82 88 58 88Z"/></g>
   </symbol>
 </svg>
 <nav class="top" aria-label="Sections">
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#lumen-mark"/></svg>LUMEN</a>
+    <a class="brand lw" href="#top"><svg class="mark" aria-hidden="true"><use href="#lumen-mark"/></svg><span class="vh">L</span>UMEN</a>
     <div class="links scroll">
       <a href="#overview" data-label="Overview">Overview</a>
       <a href="#how" data-label="How it works">How it works</a>
@@ -46,15 +47,15 @@
     <span class="tag tag-sat">Each satellite measures a direction</span>
   </div>
   <div class="wrap hero-text">
-    <svg class="mark hmark" aria-hidden="true"><use href="#lumen-mark"/></svg>
     <p class="kicker">Satellite positioning research</p>
-    <h1>LUMEN</h1>
+    <h1 class="lw"><svg class="mark" aria-hidden="true"><use href="#lumen-mark"/></svg><span class="vh">L</span>UMEN</h1>
     <p class="lead">Finds you from satellite beams, and tells you how sure it is.</p>
     <p class="intro">Internet satellites in low orbit can locate a receiver on the ground from the directions of their beams, with no shared clock. LUMEN reads each direction with one small neural network, then combines the satellites into a position and a 95% confidence ellipse.</p>
     <div class="cta">
       <a class="pill" href="#simulator">Try the simulator</a>
       <a class="more dl-paper" href="assets/LUMEN_paper.pdf">Download the paper</a>
     </div>
+    <p class="pw badge"><span class="jslogo" aria-hidden="true"></span>Powered by <b>JuliaSpace LLC</b></p>
   </div>
   <svg class="art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="art-t">
 <title id="art-t">Four satellites above the Earth's horizon send beams toward a user, whose position is marked by a small confidence ellipse</title>
@@ -574,13 +575,22 @@ bash run_all.sh</code></pre>
 }</code></pre>
       </article>
     </div>
+    <h3 class="authors-h">The authors</h3>
+    <div class="authors">
+      <div class="author"><img class="av" src="assets/authors/jalali.jpg" alt="" width="88" height="88" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'JJ'}))"><b>Jalal Jalali</b><span>JuliaSpace LLC, Chicago, USA</span></div>
+      <div class="author"><img class="av" src="assets/authors/darabi.jpg" alt="" width="88" height="88" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'MD'}))"><b>Mostafa Darabi</b><span>JuliaSpace LLC, Chicago, USA</span></div>
+      <div class="author"><img class="av av-nd" src="https://devroye.lab.uic.edu/wp-content/uploads/sites/570/2019/08/Devroye_Feb_2011.png" alt="" width="88" height="88" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'ND'}))"><b>Natasha Devroye</b><span>University of Illinois Chicago, USA</span></div>
+    </div>
   </div>
 </section>
 
 <footer class="foot">
-  <div class="wrap">
-    <p><strong class="fbrand"><svg class="mark" aria-hidden="true"><use href="#lumen-mark"/></svg>LUMEN</strong> · Jalal Jalali, Mostafa Darabi and Natasha Devroye</p>
+  <div class="wrap foot-in">
+    <div>
+    <p><strong class="fbrand lw"><svg class="mark" aria-hidden="true"><use href="#lumen-mark"/></svg><span class="vh">L</span>UMEN</strong> · Jalal Jalali, Mostafa Darabi and Natasha Devroye</p>
     <p class="muted small">The simulator on this page runs entirely in your browser; nothing you do here is sent anywhere.</p>
+    </div>
+    <p class="pw"><span>LUMEN © 2026</span><span class="sep" aria-hidden="true">·</span><span class="pwj"><span class="jslogo" aria-hidden="true"></span>Powered by <b>JuliaSpace LLC</b></span></p>
   </div>
 </footer>
 
