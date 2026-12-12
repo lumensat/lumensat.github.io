@@ -17,13 +17,11 @@
 <body>
 <svg class="sprite" aria-hidden="true">
   <defs>
-    <linearGradient id="lumen-ray" x1="0" y1="2" x2="0" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#64d2ff" stop-opacity="0"/><stop offset=".55" stop-color="#40a8ff" stop-opacity=".6"/><stop offset="1" stop-color="#0a84ff"/></linearGradient>
-    <linearGradient id="lumen-ring" x1="10" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient>
+    <linearGradient id="lumen-chrome" x1="0" y1="3" x2="0" y2="88" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e3e5ea"/><stop offset="1" stop-color="#a4a9b4"/></linearGradient>
   </defs>
-  <!-- the LUMEN mark: beams from several satellites meet at the user, inside the 95% confidence ellipse -->
-  <symbol id="lumen-mark" viewBox="0 0 64 64">
-    <g fill="none" stroke-linecap="round"><path d="M11 4 32 43M32 2v41M53 4 32 43" stroke="url(#lumen-ray)" stroke-width="4.5"/><ellipse cx="32" cy="44.5" rx="21.5" ry="8.5" stroke="url(#lumen-ring)" stroke-width="4.5"/></g>
-    <circle cx="32" cy="44.5" r="5.5" fill="currentColor"/>
+  <!-- the LUMEN mark: a letter L in two pieces, a stem and a blade, meeting at a mitred corner -->
+  <symbol id="lumen-mark" viewBox="15.5 1 89 89">
+    <g style="fill: var(--mark-fill, currentColor)"><path d="M24 9 38 3V70L24 84Z"/><path d="M25 88 39 74H70Q84 74 96 69Q82 88 58 88Z"/></g>
   </symbol>
 </svg>
 <nav class="top" aria-label="Sections">
@@ -48,8 +46,9 @@
     <span class="tag tag-sat">Each satellite measures a direction</span>
   </div>
   <div class="wrap hero-text">
+    <svg class="mark hmark" aria-hidden="true"><use href="#lumen-mark"/></svg>
     <p class="kicker">Satellite positioning research</p>
-    <h1><svg class="mark" aria-hidden="true"><use href="#lumen-mark"/></svg>LUMEN</h1>
+    <h1>LUMEN</h1>
     <p class="lead">Finds you from satellite beams, and tells you how sure it is.</p>
     <p class="intro">Internet satellites in low orbit can locate a receiver on the ground from the directions of their beams, with no shared clock. LUMEN reads each direction with one small neural network, then combines the satellites into a position and a 95% confidence ellipse.</p>
     <div class="cta">

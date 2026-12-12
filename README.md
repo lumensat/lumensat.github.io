@@ -31,8 +31,8 @@ in Massive MIMO Multi-LEO Networks," preprint, 2026.
 
 A static site with no build step:
 
-- `index.html` and `css/site.css`: the page, with the LUMEN mark (beams from several satellites meeting at the user,
-  inside the 95% confidence ellipse) in the menu, the cover title and the footer;
+- `index.html` and `css/site.css`: the page, with the LUMEN mark (a letter L in two pieces, a stem and a curved
+  blade meeting at a cut corner) in the menu, on the cover and in the footer;
 - `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`: the browser-tab and home-screen icons;
 - `js/hero3d.js`: the moving 3D cover (a globe of land dots from Natural Earth, satellites on their orbits and the
   beams that find the user), drawn with three.js r149 (`js/vendor/three.min.js`, MIT licence in

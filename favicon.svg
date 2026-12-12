@@ -1,26 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <title>LUMEN</title>
   <defs>
-    <linearGradient id="i-bg" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#1c1c1e"/><stop offset="1" stop-color="#000"/>
-    </linearGradient>
-    <radialGradient id="i-glow" cx="32" cy="44" r="26" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0a84ff" stop-opacity=".35"/><stop offset="1" stop-color="#0a84ff" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="i-ray" x1="0" y1="2" x2="0" y2="44" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#64d2ff" stop-opacity="0"/><stop offset=".55" stop-color="#40a8ff" stop-opacity=".8"/><stop offset="1" stop-color="#0a84ff"/>
-    </linearGradient>
-    <linearGradient id="i-ring" x1="10" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#5e5ce6"/>
-    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2c2c2e"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <linearGradient id="chrome" x1="0" y1="3" x2="0" y2="88" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e3e5ea"/><stop offset="1" stop-color="#a4a9b4"/></linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14.5" fill="url(#i-bg)"/>
-  <rect width="64" height="64" rx="14.5" fill="url(#i-glow)"/>
-  <g transform="translate(5.5 8.6) scale(.83)">
-    <g fill="none" stroke-linecap="round">
-      <path d="M11 4 32 43M32 2v41M53 4 32 43" stroke="url(#i-ray)" stroke-width="6.5"/>
-      <ellipse cx="32" cy="44.5" rx="21.5" ry="8.5" stroke="url(#i-ring)" stroke-width="6.5"/>
-    </g>
-    <circle cx="32" cy="44.5" r="7.5" fill="#fff"/>
+  <rect width="100" height="100" rx="22.5" fill="url(#bg)"/>
+  <g transform="translate(50 50) scale(.74) translate(-60 -45.5)" fill="#fff">
+    <path d="M24 9 38 3V70L24 84Z"/>
+    <path d="M25 88 39 74H70Q84 74 96 69Q82 88 58 88Z"/>
   </g>
 </svg>

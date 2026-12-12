@@ -48,17 +48,16 @@ code { font: 13.5px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 /* navigation */
 .top { position: sticky; top: 0; z-index: 20; margin-bottom: -52px; background: rgba(0, 0, 0, 0.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); color: #f5f5f7; }
 .nav-in { display: flex; align-items: center; gap: 20px; height: 52px; }
-.brand { color: #f5f5f7; font-weight: 700; font-size: 19px; letter-spacing: 0.02em; }
+.brand { color: #f5f5f7; }
 .brand:hover { text-decoration: none; }
-/* the LUMEN mark (sprite in index.html): beams meeting at the user inside the ellipse; the dot takes the text color */
+/* the LUMEN mark (sprite in index.html): a letter L, flat in the text color, chrome on the cover */
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .mark { display: inline-block; flex: none; }
-.brand { display: inline-flex; align-items: center; gap: 7px; }
-.brand .mark { width: 25px; height: 25px; margin-top: -3px; }
-.hero h1 { display: inline-flex; align-items: center; gap: 0.1em; }
-.hero h1 .mark { width: 0.95em; height: 0.95em; margin-top: -0.12em; }
-.fbrand { display: inline-flex; align-items: center; gap: 5px; vertical-align: bottom; }
-.fbrand .mark { width: 19px; height: 19px; margin-top: -2px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: 0.24em; margin-right: -0.24em; }
+.brand .mark { width: 22px; height: 22px; }
+.hero .hmark { display: block; width: clamp(54px, 6vw, 72px); height: clamp(54px, 6vw, 72px); margin: 0 auto 18px; --mark-fill: url(#lumen-chrome); }
+.fbrand { display: inline-flex; align-items: center; gap: 7px; vertical-align: bottom; letter-spacing: 0.18em; }
+.fbrand .mark { width: 17px; height: 17px; }
 .links { display: flex; gap: 22px; flex: 1; justify-content: center; white-space: nowrap; scrollbar-width: none; }
 .links a { color: #d2d2d7; font-size: 13.5px; padding-block: 14px; }
 .links a:hover { color: #fff; text-decoration: none; }
@@ -95,7 +94,7 @@ code { font: 13.5px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 /* hero */
 .hero { background: #000; color: #f5f5f7; text-align: center; padding-top: calc(52px + clamp(24px, 3.4vw, 44px)); overflow: hidden; }
 .kicker { color: #a1a1a6; font-size: 17px; font-weight: 500; margin-bottom: 4px; }
-.hero h1 { font-size: clamp(60px, 9vw, 96px); line-height: 1; letter-spacing: -0.03em; }
+.hero h1 { font-size: clamp(54px, 8vw, 88px); line-height: 1; font-weight: 600; letter-spacing: 0.2em; margin-right: -0.2em; }
 .lead { font-size: clamp(23px, 2.6vw, 30px); line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; margin: 12px auto 14px; max-width: 26ch; }
 .intro { color: #c7c7cc; max-width: 66ch; margin: 0 auto; font-size: clamp(17px, 1.5vw, 18px); }
 .hero .more { color: #2997ff; }
