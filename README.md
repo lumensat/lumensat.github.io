@@ -38,6 +38,7 @@ A static site with no build step:
 - `js/engine.js`: a JavaScript port of the paper's simulation (the receiver front end, the trained neural beamspace
   estimator, the fusion on the Earth's surface, ESPRIT+RCG and the position error bound);
 - `js/worker.js`: runs the Monte Carlo trials in background threads; `js/app.js`: the controls, maps and charts;
+- `js/nav.js`: the menu marks the section in view (bold, with a line that glides to it);
 - `js/results.js`: the "All results" section, with every figure and table of the paper and the tests that did not
   fit in it;
 - `data/nbe.json`: the 33,945 weights of the trained network; `data/paper.json`: the curves of Fig. 2 of the paper;
