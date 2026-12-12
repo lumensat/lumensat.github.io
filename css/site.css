@@ -86,6 +86,13 @@ code { font: 13.5px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .top.past .links.has-cur a { color: var(--ink2); }
 .top.past .links.has-cur a:hover, .top.past .links.spy a[aria-current] { color: var(--ink); }
 .top.past .links .ind { background: var(--ink); }
+/* phones: the middle of the bar names the section in view (filled in by nav.js) */
+.here { display: none; flex: 1 1 auto; min-width: 0; text-align: center; overflow: hidden; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 52px; }
+.here-t { display: inline-block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
+.top.past .here { color: var(--ink); }
+.top .pill { white-space: nowrap; }
+.dl-short { display: none; }
+@media (max-width: 360px) { .dl-long { display: none; } .dl-short { display: inline; } } /* the smallest phones: room for the section name */
 
 /* buttons */
 .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px; border-radius: 980px; background: var(--acc); color: #fff; font: 500 17px/1.2 var(--font); border: 0; cursor: pointer; }
@@ -347,7 +354,8 @@ pre { background: var(--well); border-radius: 12px; padding: 14px 16px; margin: 
   .figs { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .step { display: block; }
   .links { display: none; }
-  .nav-in { justify-content: space-between; }
+  .nav-in { justify-content: space-between; gap: 12px; }
+  .here { display: block; }
   .card { padding: 18px; border-radius: 18px; }
   .authors { gap: 12px; }
   .author { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 16px 18px; border-radius: 18px; }

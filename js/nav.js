@@ -1,5 +1,7 @@
 // The menu shows where you are: the link of the section in view is bold and bright, the others are gray, and a
-// thin line glides from link to link, both when a link is clicked and while the page scrolls.
+// thin line glides from link to link, both when a link is clicked and while the page scrolls. On phones, where
+// the links are hidden, the middle of the bar shows only the name of the section in view, which slides up to
+// the next name as the page scrolls.
 (() => {
   const strip = document.querySelector('.top .links');
   if (!strip) return;
@@ -12,6 +14,13 @@
   line.setAttribute('aria-hidden', 'true');
   strip.append(line);
   strip.classList.add('spy');
+  const here = document.createElement('span'); // phones: the name of the section in view
+  here.className = 'here';
+  here.setAttribute('aria-hidden', 'true');
+  const hereT = document.createElement('span');
+  hereT.className = 'here-t';
+  here.append(hereT);
+  strip.after(here);
 
   let cur = -1; // index of the current link, -1 on the cover
   let lock = -1, lockUntil = 0; // after a click, the clicked link stays current until the page gets there
@@ -26,10 +35,28 @@
     line.classList.add('on');
   }
 
+  function setHere(i) {
+    const text = i >= 0 ? links[i].dataset.label || links[i].textContent : '';
+    if (here.dataset.text === text) return;
+    here.dataset.text = text;
+    if (hereT.getAnimations) hereT.getAnimations().forEach((a) => a.cancel());
+    const animate = !!hereT.animate && !reduce.matches && here.offsetParent !== null;
+    const slideIn = () => { if (animate && text) hereT.animate([{ opacity: 0, transform: 'translateY(70%)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' }); };
+    if (!animate || !hereT.textContent) { hereT.textContent = text; slideIn(); return; }
+    const out = hereT.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-70%)' }], { duration: 150, easing: 'ease-in', fill: 'forwards' });
+    out.finished.then(() => {
+      if (here.dataset.text !== text) return; // a newer section took over
+      hereT.textContent = text;
+      out.cancel();
+      slideIn();
+    }, () => {});
+  }
+
   function setCur(i) {
     if (i === cur) return;
     const appear = cur < 0;
     cur = i;
+    setHere(i);
     links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
     strip.classList.toggle('has-cur', i >= 0); // on the cover no link is current and none is grayed
     place(appear);
