@@ -36,7 +36,7 @@
     <p class="kicker">Satellite positioning research</p>
     <h1>LUMEN</h1>
     <p class="lead">Finds you from satellite beams, and tells you how sure it is.</p>
-    <p class="intro">Internet satellites in low orbit can find a phone from the directions of their beams, with no shared clock. LUMEN reads each direction with one small neural network, then combines the satellites into a position and a 95% confidence ellipse.</p>
+    <p class="intro">Internet satellites in low orbit can locate a receiver on the ground from the directions of their beams, with no shared clock. LUMEN reads each direction with one small neural network, then combines the satellites into a position and a 95% confidence ellipse.</p>
     <div class="cta">
       <a class="pill" href="#simulator">Try the simulator</a>
       <a class="more dl-paper" href="assets/LUMEN_paper.pdf">Download the paper</a>
@@ -270,7 +270,7 @@
     <h2>LUMEN works with far weaker signals than the classic method, and knows when it is unsure.</h2>
     <p class="sub">Results of the paper for four satellites, simulated with the full receiver, 1,000 trials per signal level. A method handles a signal level while its error stays within twice the best possible.</p>
     <div class="figs">
-      <div class="fig"><strong>14 dB</strong><span>weaker signals than the classic subspace method, ESPRIT+RCG, can handle: down to −40.2 dB instead of −25.7 dB, which is 25 times less power.</span></div>
+      <div class="fig"><strong>14 dB</strong><span>weaker signals than the classic subspace method, ESPRIT+RCG, can handle: down to −40.2 dB instead of −25.7 dB, which is about 28 times less power.</span></div>
       <div class="fig"><strong>4%</strong><span>at most above the best possible accuracy, the position error bound, from 20 dB down to −30 dB.</span></div>
       <div class="fig"><strong>94–98%</strong><span>of LUMEN's 95% ellipses contain the user, down to −42.5 dB. Ellipses taken from the curvature of the likelihood alone: about two thirds.</span></div>
       <div class="fig"><strong>20×</strong><span>fewer parameters than a black-box network (33,945 against 662,018), and no retraining for a new constellation.</span></div>
@@ -282,7 +282,7 @@
   <div class="wrap two">
     <h2>Your position from directions, not clocks.</h2>
     <div class="prose">
-      <p>GPS measures how long signals travel, which needs clocks synchronized to a billionth of a second. Internet satellites in low orbit are not synchronized with your phone. They do carry large antenna arrays that send signals through a grid of narrow beams.</p>
+      <p>GPS measures how long signals travel: its satellites keep their clocks in sync to a billionth of a second, and the receiver solves for its own clock offset. Internet satellites in low orbit are not synchronized for this, so their travel times carry unknown clock offsets. They do carry large antenna arrays that send signals through a grid of narrow beams.</p>
       <p>Which beams reach you, and how strongly, tells the direction from the satellite to you. Follow that direction down to the ground and it meets the Earth at one point. Several satellites, seen from different sides, pin that point down.</p>
       <p>The hard part is a weak signal. The beam pattern then drowns in noise, an estimate can jump to the wrong beam, and classic methods fail without warning. LUMEN is built for that regime: it estimates every direction together with how far off it may be, and uses that to weigh the satellites and to draw an honest confidence ellipse.</p>
     </div>
@@ -302,7 +302,7 @@
       <article class="step">
         <h3>2. Read the direction and its uncertainty</h3>
         <svg id="profile" class="viz sq" role="img" aria-label="Beam strengths along one axis with the estimated direction and its uncertainty"></svg>
-        <p>One small neural network, shared by all satellites and trained once on single-satellite examples, finds the peak to a fraction of a beam and predicts how far off it may be (the shaded band).</p>
+        <p>One small neural network, shared by all satellites and trained once on single-satellite examples, finds the peak to a fraction of a beam and predicts how far off it may be (the shaded band, which widens as the signal weakens).</p>
       </article>
       <article class="step">
         <h3>3. Combine on the Earth's surface</h3>
@@ -421,7 +421,7 @@
           <a class="more" href="https://github.com/lumensat/lumensat.github.io">View on GitHub</a>
         </div>
         <details class="abs"><summary>Abstract</summary>
-          <p>Massive multiple-input multiple-output (MIMO) low-Earth-orbit (LEO) satellites can locate a user from downlink angles of departure (AODs) without clock synchronization, but at low signal-to-noise ratio (SNR) the angle estimates become unreliable. In the proposed LUMEN, one small neural network, trained once on single-satellite data, estimates each AOD and its error variance. A Gauss–Newton method on the Earth's surface then fuses all AODs, weighted by these variances, into a position and a 95% confidence ellipse. In simulations of the full receive chain, including the delay search, LUMEN stays within 4% of the position error bound from 20 to −30 dB, operates at a 14 dB lower SNR than subspace estimation, and needs no retraining for new constellations. A grid search of the same likelihood is as accurate; learning adds the variance: 94–98% of the ellipses contain the user down to −42.5 dB, against 67% with curvature-based variances, and the ellipses grow for unreliable fixes.</p>
+          <p>Downlink angles of departure (AODs) from massive multiple-input multiple-output low-Earth-orbit satellites locate a user without clock synchronization, but become unreliable at low signal-to-noise ratio (SNR). In LUMEN, one neural network, trained once, estimates each AOD and its error variance, and a Gauss–Newton fusion on the Earth’s surface returns the position and a 95% confidence ellipse. LUMEN stays near the position error bound down to −30 dB and works at a 14 dB lower SNR than subspace estimation, without retraining for new constellations. Learning adds calibrated variances, not better angles. Readers can run LUMEN in their browser at https://lumensat.github.io.</p>
         </details>
       </article>
       <article class="card pcard">

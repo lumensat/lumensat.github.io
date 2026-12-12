@@ -1,5 +1,5 @@
 {
- "note": "Fig. 2 of the revised letter: M = 4 satellites, 1000 trials per SNR, full receive chain (delay search included); lumen_aligned starts at the true delay.",
+ "note": "Fig. 2 of the paper: M = 4 satellites, 1000 trials per SNR, full receive chain (delay search included); lumen_aligned starts at the true delay.",
  "M4": {
   "snr": [
    -50.0,
