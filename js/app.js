@@ -6,7 +6,7 @@
   const $$ = (s) => [...document.querySelectorAll(s)];
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   // where the downloads live when this page is opened somewhere without them, such as a preview
-  const GH = 'https://lumensat.github.io/';
+  const SITE = 'https://lumensat.github.io/';
 
   // ------------------------------------------------------------------------------------------- state
   const REF = E.REF_OFFSETS_KM.map((o) => o.slice());
@@ -617,16 +617,25 @@
     $('#sweep-note').textContent = P.length ? `${sweepTrials()} runs per signal level, ${st.M} satellite${st.M > 1 ? 's' : ''}` : '';
   }
 
+  let paperDoc = null, paperM = 4;
+  const PP_SUB = {
+    4: 'Figure 2 of the paper: four satellites, 1,000 trials per point, with the delay search and every failure it causes.',
+    2: 'The same test with two satellites, 1,000 trials per point; Figure 2 of the paper shows how often their ellipses contain the user.',
+  };
   function drawPaper(doc) {
-    const P = doc.M4, xs = P.snr;
+    paperDoc = doc;
+    const P = paperM === 2 && doc.M2 ? doc.M2 : doc.M4, xs = P.snr;
     const z = (a, f = (v) => v) => xs.map((x, i) => [x, f(a[i])]);
     const err = [
       { name: 'LUMEN', c: 'var(--s1)', v: z(P.lumen) },
       { name: 'Grid search', c: 'var(--s3)', v: z(P.grid_plug) },
       { name: 'ESPRIT+RCG', c: 'var(--s2)', v: z(P.base) },
-      { name: 'Black-box network', short: 'Black box', c: 'var(--s4)', v: z(P.bb) },
-      { name: 'Best possible', c: 'var(--ink2)', dash: true, v: z(P.peb) },
     ];
+    if (P === doc.M4) { // the black box is trained for the four-satellite snapshot only
+      err.push({ name: 'Black-box network', short: 'Black box', c: 'var(--s4)', v: z(P.bb) });
+      if (P.bb_moved) err.push({ name: 'Black box, satellites moved 7.8 km', short: 'Moved', c: 'var(--s4)', dash: true, v: z(P.bb_moved) });
+    }
+    err.push({ name: 'Best possible', c: 'var(--ink2)', dash: true, v: z(P.peb) });
     const cov = [
       { name: 'LUMEN', c: 'var(--s1)', v: z(P.cov_lumen, (v) => 100 * v) },
       { name: 'Grid search', c: 'var(--s3)', v: z(P.cov_grid_plug, (v) => 100 * v) },
@@ -635,13 +644,30 @@
     chart($('#pp-cov'), { series: cov, y: [0, 100], yt: [0, 25, 50, 75, 100], refs: [{ y: 95, name: 'Goal 95%' }], yLab: 'Runs inside the 95% ellipse', fmt: fmtPct, tick: (v) => `${v}%` });
     tableView($('#pp-table'), xs, [...err.map((s) => ({ name: `${s.name}, error`, v: s.v.map((p) => p[1]), fmt: fmtM })),
       ...cov.map((s) => ({ name: `${s.name}, inside ellipse`, v: s.v.map((p) => p[1]), fmt: fmtPct }))]);
+    $('#pp-sub').textContent = PP_SUB[P === doc.M4 ? 4 : 2];
   }
+  // four or two satellites in the paper's results
+  const ppSeg = $('#pp-m');
+  const setPaperM = (m, focus) => {
+    paperM = m;
+    for (const b of ppSeg.querySelectorAll('button')) {
+      const on = +b.dataset.m === m;
+      b.setAttribute('aria-checked', String(on));
+      b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    }
+    if (paperDoc) drawPaper(paperDoc);
+  };
+  ppSeg.addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) setPaperM(+b.dataset.m); });
+  ppSeg.addEventListener('keydown', (e) => {
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) { e.preventDefault(); setPaperM(paperM === 4 ? 2 : 4, true); }
+  });
 
   // ------------------------------------------------------------------------------------------- downloads and copy
-  // On GitHub Pages or a local server the files sit next to the page; elsewhere (for example a hosted preview)
-  // the links point to the copies in the GitHub repository.
+  // On the website or a local server the files sit next to the page; elsewhere (for example a hosted preview)
+  // the links point to the copies on the website.
   fetch('assets/LUMEN_paper.pdf', { method: 'HEAD' }).then((r) => { if (!r.ok) throw new Error(); }).catch(() => {
-    for (const a of $$('a.dl-paper, a.dl-code')) a.href = GH + a.getAttribute('href');
+    for (const a of $$('a.dl-paper, a.dl-code')) a.href = SITE + a.getAttribute('href');
   });
   for (const b of $$('.copy')) {
     b.addEventListener('click', async () => {

@@ -20,6 +20,7 @@
       <a href="#how">How it works</a>
       <a href="#simulator">Simulator</a>
       <a href="#results">Results</a>
+      <a href="#explore">All results</a>
       <a href="#paper">Paper</a>
     </div>
     <a class="pill small dl-paper" href="assets/LUMEN_paper.pdf">Download paper</a>
@@ -393,7 +394,11 @@
 <section class="band" id="results">
   <div class="wrap">
     <h2>In the full receiver, LUMEN tracks the bound to −30 dB and keeps working to −40 dB.</h2>
-    <p class="sub">Figure 2 of the paper: four satellites, 1,000 trials per point, with the delay search and every failure it causes.</p>
+    <p class="sub" id="pp-sub">Figure 2 of the paper: four satellites, 1,000 trials per point, with the delay search and every failure it causes.</p>
+    <div class="seg pp-m" id="pp-m" role="radiogroup" aria-label="Number of satellites">
+      <button type="button" role="radio" aria-checked="true" data-m="4">4 satellites</button>
+      <button type="button" role="radio" aria-checked="false" data-m="2" tabindex="-1">2 satellites</button>
+    </div>
     <div class="charts">
       <div class="chart" id="pp-err"><div class="legend"></div><div class="plot"><svg></svg><div class="tip" hidden></div></div></div>
       <div class="chart" id="pp-cov"><div class="legend"></div><div class="plot"><svg></svg><div class="tip" hidden></div></div></div>
@@ -407,7 +412,116 @@
   </div>
 </section>
 
-<section class="band alt" id="paper">
+<section class="band alt" id="explore">
+  <div class="wrap">
+    <h2>Every result, one question at a time.</h2>
+    <p class="sub">All the tests behind the paper: its tables, the direction accuracy that did not fit in its five pages, and the extra checks of each claim. Unless a chart says otherwise, four satellites, 1,000 trials per point and the full receiver with its delay search.</p>
+    <div class="qtabs" role="tablist" aria-label="Results">
+      <button type="button" role="tab" id="q-dir" aria-controls="r-dir" aria-selected="true">Directions</button>
+      <button type="button" role="tab" id="q-search" aria-controls="r-search" aria-selected="false" tabindex="-1">Search or learning?</button>
+      <button type="button" role="tab" id="q-weights" aria-controls="r-weights" aria-selected="false" tabindex="-1">Weights</button>
+      <button type="button" role="tab" id="q-ell" aria-controls="r-ell" aria-selected="false" tabindex="-1">Ellipses</button>
+      <button type="button" role="tab" id="q-warn" aria-controls="r-warn" aria-selected="false" tabindex="-1">Warnings</button>
+      <button type="button" role="tab" id="q-delay" aria-controls="r-delay" aria-selected="false" tabindex="-1">Delay search</button>
+      <button type="button" role="tab" id="q-const" aria-controls="r-const" aria-selected="false" tabindex="-1">Constellations</button>
+      <button type="button" role="tab" id="q-ant" aria-controls="r-ant" aria-selected="false" tabindex="-1">Imperfect antennas</button>
+    </div>
+
+    <div class="card qpanel" id="r-dir" role="tabpanel" aria-labelledby="q-dir" tabindex="0">
+      <h3 class="qh">The network reads each direction as precisely as physics allows.</h3>
+      <p class="qp">Each satellite's beams point back toward the user. This chart shows how far off that direction is, in beam spacings, as the signal gets weaker. LUMEN's network and a full grid search stay on the best possible line down to about −37.5 dB. ESPRIT, the classic method, stays a little above it and drifts away below −30 dB. From −40 dB on, every method sometimes locks onto the wrong beam, which the fusion then has to catch (see Weights).</p>
+      <div class="charts one">
+        <div class="chart" id="x-dir"><h4>Direction error of one satellite</h4><div class="legend"></div><div class="plot"><svg role="img" aria-label="Direction error versus signal strength for LUMEN's network, a grid search, ESPRIT and the best possible"></svg><div class="tip" hidden></div></div></div>
+      </div>
+      <p class="muted small">This chart did not fit in the paper's five pages.</p>
+      <details class="tv" id="t-dir"><summary>Show the numbers</summary><div class="scroll"></div></details>
+    </div>
+
+    <div class="card qpanel" id="r-search" role="tabpanel" aria-labelledby="q-search" tabindex="0" hidden>
+      <h3 class="qh">A good search finds the same directions. Learning is not about better angles.</h3>
+      <p class="qp">Here every method gets the same weights and the same fusion; only the way it finds the directions changes. Every method that searches the likelihood well (Newton steps from one or two starting beams, a full grid search, or LUMEN's network) stays near the bound down to about −40 dB. ESPRIT needs a much stronger signal, and the network's first stage on its own, a coarse beam picker, falls behind when the signal is strong. So the accuracy comes from the search; what learning adds is under Ellipses.</p>
+      <div class="charts one">
+        <div class="chart" id="x-search"><h4>Same weights, different direction finders</h4><div class="legend"></div><div class="plot"><svg role="img" aria-label="Position error relative to the best possible versus signal strength for six direction finders"></svg><div class="tip" hidden></div></div></div>
+      </div>
+      <details class="tv" id="t-search"><summary>Show the numbers</summary><div class="scroll"></div></details>
+      <h4 class="tcap">Table I of the paper, first part: position error, and the 95% ellipse at −40 dB</h4>
+      <div class="scroll" id="tab1a"></div>
+    </div>
+
+    <div class="card qpanel" id="r-weights" role="tabpanel" aria-labelledby="q-weights" tabindex="0" hidden>
+      <h3 class="qh">Only the learned uncertainty knows when a direction is wrong.</h3>
+      <p class="qp">The fusion trusts each satellite according to a weight. Equal or SNR-based weights give up first. With the robust step that down-weights outliers (left), weights from LUMEN's learned uncertainty or from the likelihood's curvature both work down to −40 dB. Without it (right), only the learned uncertainty does: it flags a direction that locked onto the wrong beam, which even the true Fisher information cannot, because it describes a correct estimate.</p>
+      <div class="charts">
+        <div class="chart" id="x-w1"><h4>With the robust step</h4><div class="legend"></div><div class="plot"><svg role="img" aria-label="Position error relative to the best possible for five kinds of weights, with the robust step"></svg><div class="tip" hidden></div></div></div>
+        <div class="chart" id="x-w0"><h4>Without the robust step</h4><div class="legend"></div><div class="plot"><svg role="img" aria-label="Position error relative to the best possible for five kinds of weights, without the robust step"></svg><div class="tip" hidden></div></div></div>
+      </div>
+      <details class="tv" id="t-weights"><summary>Show the numbers</summary><div class="scroll"></div></details>
+      <h4 class="tcap">Table I of the paper, second part: position error, and the 95% ellipse at −40 dB</h4>
+      <div class="scroll" id="tab1b"></div>
+    </div>
+
+    <div class="card qpanel" id="r-ell" role="tabpanel" aria-labelledby="q-ell" tabindex="0" hidden>
+      <h3 class="qh">LUMEN's ellipses stay honest when the signal gets weak.</h3>
+      <p class="qp">A 95% ellipse should contain the user in 95 of every 100 runs. Down to about −35 dB, all three kinds of uncertainty manage this. Below that, ellipses from the likelihood's curvature, and even from the true Fisher information, stay small and miss the user more and more often. LUMEN's learned ellipses grow just enough to keep containing the user, and with a strong signal they are as small as the best possible ellipse.</p>
+      <div class="charts">
+        <div class="chart" id="x-cov"><h4>Runs inside the 95% ellipse</h4><div class="legend"></div><div class="plot"><svg role="img" aria-label="Share of runs inside the 95% ellipse for three kinds of uncertainty"></svg><div class="tip" hidden></div></div></div>
+        <div class="chart" id="x-size"><h4>Size of the 95% ellipse</h4><div class="legend"></div><div class="plot"><svg role="img" aria-label="Size of the 95% ellipse relative to the best possible ellipse for three kinds of uncertainty"></svg><div class="tip" hidden></div></div></div>
+      </div>
+      <details class="tv" id="t-ell"><summary>Show the numbers</summary><div class="scroll"></div></details>
+    </div>
+
+    <div class="card qpanel" id="r-warn" role="tabpanel" aria-labelledby="q-warn" tabindex="0" hidden>
+      <h3 class="qh">A large ellipse is a warning you can trust.</h3>
+      <p class="qp">We sorted LUMEN's fixes by the size of their ellipse into ten equal groups at each signal level. The error grows with the ellipse, so a small ellipse marks a reliable fix and a large one tells you to be careful.</p>
+      <div class="charts one">
+        <div class="chart" id="x-groups"><h4>Error against ellipse size, ten groups per signal level</h4><div class="legend"></div><div class="plot"><svg role="img" aria-label="Position error in each group against the median ellipse size of the group, at four signal levels"></svg><div class="tip" hidden></div></div></div>
+      </div>
+      <p class="qp">Each dot below is one direction estimate at −40 dB: across is the error its uncertainty predicts, up is the error it really made. The pink dots locked onto the wrong beam. Both kinds of uncertainty expect larger errors for them, but only the learned one expects errors as large as they really are. Dots above the dashed line fall outside their 95% interval.</p>
+      <div class="charts">
+        <div class="chart" id="x-sc-plug"><h4>Uncertainty from the curvature</h4><div class="legend"></div><div class="plot"><svg class="tall" role="img" aria-label="Actual direction error against the spread predicted from the curvature, for single estimates at minus 40 dB"></svg><div class="tip" hidden></div></div></div>
+        <div class="chart" id="x-sc-learn"><h4>Learned uncertainty (LUMEN)</h4><div class="legend"></div><div class="plot"><svg class="tall" role="img" aria-label="Actual direction error against the spread predicted by LUMEN's network, for single estimates at minus 40 dB"></svg><div class="tip" hidden></div></div></div>
+      </div>
+      <details class="tv" id="t-warn"><summary>Show the numbers</summary><div class="scroll"></div></details>
+    </div>
+
+    <div class="card qpanel" id="r-delay" role="tabpanel" aria-labelledby="q-delay" tabindex="0" hidden>
+      <h3 class="qh">Finding the delay costs LUMEN almost nothing.</h3>
+      <p class="qp">Before reading directions, the receiver has to find when the pilot signal arrives. Timing it from the strongest pair of beams misses far less often than timing it from the total power (left). With it, LUMEN's error with the delay search lies on top of its error at the true delay (right): the search costs about 0.05 dB.</p>
+      <div class="charts">
+        <div class="chart" id="x-dfail"><h4>Delay searches that miss</h4><div class="legend"></div><div class="plot"><svg role="img" aria-label="Share of delay searches that miss for two ways of timing the signal"></svg><div class="tip" hidden></div></div></div>
+        <div class="chart" id="x-dcost"><h4>Cost of the delay search</h4><div class="legend"></div><div class="plot"><svg role="img" aria-label="Position error relative to the best possible with the delay search and at the true delay, for LUMEN and ESPRIT+RCG"></svg><div class="tip" hidden></div></div></div>
+      </div>
+      <details class="tv" id="t-delay"><summary>Show the numbers</summary><div class="scroll"></div></details>
+      <h4 class="tcap">Lowest signal level at which the error stays within twice the best possible</h4>
+      <div class="scroll" id="tabthr"></div>
+    </div>
+
+    <div class="card qpanel" id="r-const" role="tabpanel" aria-labelledby="q-const" tabindex="0" hidden>
+      <h3 class="qh">One network, any number of satellites, no retraining.</h3>
+      <p class="qp">We placed one to six satellites at random over the sky and reused the same trained network. LUMEN stays close to the best possible error at both signal levels and keeps about 95% of users inside their ellipses. With a single satellite at −35 dB, nothing can outvote a failed delay search, so a few failures make LUMEN's average error larger than ESPRIT+RCG's, even though its typical error is four times smaller.</p>
+      <div class="charts">
+        <div class="chart" id="x-c0"><h4>Strong signal (0 dB)</h4><div class="legend"></div><div class="plot"><svg role="img" aria-label="Position error versus number of satellites at 0 dB"></svg><div class="tip" hidden></div></div></div>
+        <div class="chart" id="x-c35"><h4>Weak signal (−35 dB)</h4><div class="legend"></div><div class="plot"><svg role="img" aria-label="Position error versus number of satellites at minus 35 dB"></svg><div class="tip" hidden></div></div></div>
+      </div>
+      <h4 class="tcap">Table II of the paper: random constellations, same network</h4>
+      <div class="scroll" id="tab2"></div>
+    </div>
+
+    <div class="card qpanel" id="r-ant" role="tabpanel" aria-labelledby="q-ant" tabindex="0" hidden>
+      <h3 class="qh">When the antennas are imperfect, retraining keeps the ellipses honest.</h3>
+      <p class="qp">Real arrays have small phase errors in each antenna. We gave every satellite a fixed 5° error pattern that no network had seen and ran 500 trials per pattern, for ten patterns; each dot is one pattern. A grid search keeps its accuracy but grows overconfident: with a strong signal its ellipses almost never contain the user. The network trained on ideal arrays is too cautious at the strongest signal and hit or miss at 0 dB. Retrained once on random phase errors, the network is the most accurate and keeps nearly every user inside its ellipse for most patterns.</p>
+      <div class="charts">
+        <div class="chart" id="x-a-err"><h4>Position error, one dot per pattern</h4><div class="legend"></div><div class="plot"><svg role="img" aria-label="Position error for ten fixed phase-error patterns at four signal levels"></svg><div class="tip" hidden></div></div></div>
+        <div class="chart" id="x-a-cov"><h4>Runs inside the 95% ellipse, one dot per pattern</h4><div class="legend"></div><div class="plot"><svg role="img" aria-label="Share of runs inside the 95% ellipse for ten fixed phase-error patterns at four signal levels"></svg><div class="tip" hidden></div></div></div>
+      </div>
+      <h4 class="tcap">Table III of the paper: 5° phase errors, redrawn in every trial or fixed per satellite</h4>
+      <div class="scroll" id="tab3"></div>
+    </div>
+    <p class="loaderr muted" id="explore-err" hidden>The result data could not be loaded. Reload the page to try again.</p>
+  </div>
+</section>
+
+<section class="band" id="paper">
   <div class="wrap">
     <h2>Read the paper, run the code.</h2>
     <div class="paper">
@@ -418,7 +532,6 @@
         <p class="muted small">JuliaSpace LLC, Chicago, and the University of Illinois Chicago</p>
         <div class="cta left">
           <a class="pill dl-paper" href="assets/LUMEN_paper.pdf">Download the paper (PDF)</a>
-          <a class="more" href="https://github.com/lumensat/lumensat.github.io">View on GitHub</a>
         </div>
         <details class="abs"><summary>Abstract</summary>
           <p>Downlink angles of departure (AODs) from massive multiple-input multiple-output low-Earth-orbit satellites locate a user without clock synchronization, but become unreliable at low signal-to-noise ratio (SNR). In LUMEN, one neural network, trained once, estimates each AOD and its error variance, and a Gauss–Newton fusion on the Earth’s surface returns the position and a 95% confidence ellipse. LUMEN stays near the position error bound down to −30 dB and works at a 14 dB lower SNR than subspace estimation, without retraining for new constellations. Learning adds calibrated variances, not better angles. Readers can run LUMEN in an interactive web simulator.</p>
@@ -426,14 +539,14 @@
       </article>
       <article class="card pcard">
         <h3>Get the code</h3>
-        <p>The library, the trained networks, the scripts that produce every number in the paper, and this website with its JavaScript simulator.</p>
+        <p>The Python simulation: the library, the trained networks, and the scripts that rerun every simulation in the paper and on this page and write the numbers behind each chart and table as CSV files.</p>
         <div class="cta left">
           <a class="pill dl-code" href="assets/LUMEN_code.zip">Download the code (.zip)</a>
         </div>
-        <div class="code-head"><span class="muted small">Reproduce the paper</span><button type="button" class="copy" data-copy="cmd">Copy</button></div>
+        <div class="code-head"><span class="muted small">Run the simulations</span><button type="button" class="copy" data-copy="cmd">Copy</button></div>
         <pre id="cmd"><code>pip install -r requirements.txt
 python tests/test_core.py
-bash run_v3.sh</code></pre>
+bash run_all.sh</code></pre>
         <div class="code-head"><span class="muted small">Cite</span><button type="button" class="copy" data-copy="bib">Copy</button></div>
         <pre id="bib"><code>@misc{jalali2026lumen,
   title  = {{LUMEN}: Learned Uncertainty-Aware
@@ -461,6 +574,7 @@ bash run_v3.sh</code></pre>
 <p class="loading" id="loading" role="status">Loading the trained network…</p>
 <script src="js/engine.js"></script>
 <script src="js/app.js"></script>
+<script src="js/results.js"></script>
 <script src="js/vendor/three.min.js"></script>
 <script src="js/hero3d.js"></script>
 </body>

@@ -13,8 +13,8 @@ J. Jalali, M. Darabi and N. Devroye, "LUMEN: Learned Uncertainty-Aware Manifold 
 in Massive MIMO Multi-LEO Networks," preprint, 2026.
 
 - PDF: https://lumensat.github.io/assets/LUMEN_paper.pdf
-- Code: https://lumensat.github.io/assets/LUMEN_code.zip (the Python library, the trained networks, the scripts
-  behind every number in the paper, and this website)
+- Code: https://lumensat.github.io/assets/LUMEN_code.zip (the Python simulation: the library, the trained networks
+  and the scripts that rerun every result of the paper and of this site, written out as CSV files)
 
 ```bibtex
 @misc{jalali2026lumen,
@@ -38,12 +38,15 @@ A static site with no build step:
 - `js/engine.js`: a JavaScript port of the paper's simulation (the receiver front end, the trained neural beamspace
   estimator, the fusion on the Earth's surface, ESPRIT+RCG and the position error bound);
 - `js/worker.js`: runs the Monte Carlo trials in background threads; `js/app.js`: the controls, maps and charts;
+- `js/results.js`: the "All results" section, with every figure and table of the paper and the tests that did not
+  fit in it;
 - `data/nbe.json`: the 33,945 weights of the trained network; `data/paper.json`: the curves of Fig. 2 of the paper;
+  `data/results.json`: the data of the "All results" section;
 - `assets/`: the paper and the code download.
 
 The simulator starts each trial at the true signal delay; the paper's full receiver also searches for the delay,
 which costs LUMEN about 0.05 dB. The JavaScript port agrees with the paper's Python code stage by stage, and its
-Monte Carlo statistics agree with the paper's within the trial noise; the checks are in the code download, under
-`tests/web/`.
+Monte Carlo statistics agree with the paper's within the trial noise. Every chart and table in "All results" comes
+from the same simulations as the paper; the code download reruns them.
 
 To view the site locally, run `python -m http.server` in this folder and open http://localhost:8000.
