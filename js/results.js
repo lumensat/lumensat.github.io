@@ -212,7 +212,7 @@
 
     // Table I, split into its two parts
     const T1 = R.table1;
-    const t1row = (r, name, best) => ({ best, cells: [best ? { t: name, b: true } : name, fmtM(r.rmse_0), fmtM(r.rmse_35), fmtM(r.rmse_40), fmtPct(r.cov_40), fmtM(r.a95_40)] });
+    const t1row = (r, name, best) => r && ({ best, cells: [best ? { t: name, b: true } : name, fmtM(r.rmse_0), fmtM(r.rmse_35), fmtM(r.rmse_40), fmtPct(r.cov_40), fmtM(r.a95_40)] });
     const t1head = [['', 'Error, 0 dB', 'Error, −35 dB', 'Error, −40 dB', 'Inside the ellipse', 'Ellipse size']];
     const bound = T1.find((r) => r.group === 'Bound');
     const byName = (n) => T1.find((r) => r.method === n);
@@ -234,12 +234,14 @@
         t1row(bound, 'Best possible'),
         { grp: 'Same weights (curvature) and fusion, different direction finders' },
         t1row(byName('ESPRIT'), 'ESPRIT'),
+        t1row(byName('Strongest beam + Newton'), 'Newton, strongest beam'),
+        t1row(byName('Two-start Newton'), 'Newton, two starts'),
         t1row(byName('Grid search (ML)'), 'Grid search'),
         t1row(byName('CNN only'), 'CNN only'),
         t1row(byName('NBE'), "LUMEN's network"),
         { grp: 'The classic method' },
         t1row(byName('ESPRIT+RCG'), 'ESPRIT+RCG'),
-      ]);
+      ].filter(Boolean));
     }
 
     // weights: same NBE angles, different weights, with and without the robust (Student-t) step
@@ -260,11 +262,12 @@
       table($('#tab1b'), t1head, [
         t1row(bound, 'Best possible'),
         { grp: "Same directions (LUMEN's network), different weights" },
+        t1row(byName('Equal'), 'Equal'),
         t1row(byName('SNR-based'), 'SNR-based'),
         t1row(byName('True EFIM (oracle)'), 'True Fisher information'),
         t1row(byName('Learned, without Student-t'), 'Learned, without the robust step'),
         t1row(byName('Learned (LUMEN)'), 'LUMEN (learned, robust)', true),
-      ]);
+      ].filter(Boolean));
     }
 
     // ellipses: coverage and size for three kinds of uncertainty
@@ -375,7 +378,7 @@
       const ptTip = (se, p) => `<div><b>${esc(se.name)}</b></div><div>Pattern ${p[2].pattern} at ${fmtDb(p[2].snr)}</div><div>Error ${fmtM(p[2].rmse)}, ${fmtPct(p[2].cov)} inside the ellipse</div>`;
       plot($('#x-a-err'), { x: aAx, y: { log: true, min: 8, max: 2e4, ticks: [10, 100, 1000, 10000], label: 'Position error (RMS)', fmt: tickM }, series: ser('rmse'), hover: 'pt', ptTip });
       plot($('#x-a-cov'), { x: aAx, y: pctAxis('Share of runs'), series: ser('cov'), refs: [{ y: 95, name: 'Goal 95%', inLegend: true }], hover: 'pt', ptTip });
-      const names = { 'Grid search, plug-in': 'Grid search', 'LUMEN, ideal': 'LUMEN, trained on ideal arrays', 'LUMEN, retrained': 'LUMEN, retrained' };
+      const names = { 'Strongest beam, plug-in': 'Newton, strongest beam', 'Grid search, plug-in': 'Grid search', 'LUMEN, ideal': 'LUMEN, trained on ideal arrays', 'LUMEN, retrained': 'LUMEN, retrained' };
       table($('#tab3'), [['', { t: 'Redrawn in every trial', span: 4 }, { t: 'Fixed per satellite, median of 10 patterns', span: 4 }],
         ['', 'Error, 0 dB', 'Error, −40 dB', 'Inside, 0 dB', 'Inside, −40 dB', 'Error, 0 dB', 'Error, −40 dB', 'Inside, 0 dB', 'Inside, −40 dB']],
       R.table3.map((r) => {

@@ -548,7 +548,7 @@
           <a class="pill dl-paper" href="assets/LUMEN_paper.pdf">Download the paper (PDF)</a>
         </div>
         <details class="abs"><summary>Abstract</summary>
-          <p>Downlink angles of departure (AODs) from massive multiple-input multiple-output low-Earth-orbit satellites locate a user without clock synchronization, but become unreliable at low signal-to-noise ratio (SNR). In LUMEN, one neural network, trained once, estimates each AOD and its error variance, and a Gauss–Newton fusion on the Earth’s surface returns the position and a 95% confidence ellipse. LUMEN stays near the position error bound down to −30 dB and works at a 14 dB lower SNR than subspace estimation, without retraining for new constellations. Learning adds calibrated variances, not better angles. Readers can run LUMEN in an interactive web simulator.</p>
+          <p>Low-Earth-orbit (LEO) satellites equipped with massive multiple-input multiple-output (MIMO) arrays can locate users from downlink angles of departure (AODs) without clock synchronization. At low signal-to-noise ratios (SNRs), however, unreliable AOD estimates can severely degrade positioning accuracy. We propose LUMEN, a learning-based framework that estimates both the AODs and their reliability using a lightweight neural network trained on single-satellite data. A Gauss–Newton method then combines these estimates on the Earth’s surface to determine the user position and its confidence ellipse. Simulations of the full receive chain show that LUMEN stays within 4% of the position error bound down to −30 dB and extends the operating range by 14 dB over subspace estimation. LUMEN matches the accuracy of likelihood grid search while providing reliable uncertainty estimates that flag inaccurate positions. It generalizes to new satellite constellations without retraining.</p>
         </details>
       </article>
       <article class="card pcard">
@@ -597,7 +597,7 @@ bash run_all.sh</code></pre>
 <p class="loading" id="loading" role="status">Loading the trained network…</p>
 <script src="js/engine.js?v=ca595a811a"></script>
 <script src="js/app.js?v=19a3ca5e77"></script>
-<script src="js/results.js?v=f97ba6573a"></script>
+<script src="js/results.js?v=43e1b786a3"></script>
 <script src="js/nav.js?v=4c8380a483"></script>
 <script src="js/vendor/three.min.js?v=a13f10ad8e"></script>
 <script src="js/hero3d.js?v=c6d5235dd2"></script>
